@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEERAM — Coastal Safety &amp; Field Operations | Visakhapatnam</title>
+    <meta name="description" content="Trained lifeguard patrols, coastal field support, and beach safety assessments along the Visakhapatnam shoreline and India's coast.">
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        atlantic: '#0F2233',
+                        tealbrand: '#0E6B77',
+                        tealdark: '#0A525C',
+                        coastal: '#F8FAFC',
+                        hairline: '#E2E8F0',
+                        safetyred: '#D92D20',
+                        safetyamber: '#EAB308',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FFFFFF;
+            color: #0F2233;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Accessible Keyboard Focus Ring */
+        :focus-visible {
+            outline: 2px solid #0E6B77;
+            outline-offset: 2px;
+        }
+
+        /* Subtle Page Transition */
+        .page-section {
+            animation: fadeIn 0.22s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Active Navigation Indicator */
+        .nav-item.active {
+            color: #0E6B77;
+            font-weight: 600;
+        }
+        .nav-item.active::after {
+            content: '';
+            display: block;
+            height: 2px;
+            background-color: #0E6B77;
+            margin-top: 2px;
+            border-radius: 9999px;
+        }
+
+        /* Graceful CSS Gradient Fallback for Coastal Photography */
+        .hero-fallback {
+            background: linear-gradient(135deg, #0F2233 0%, #153852 55%, #0E6B77 100%);
+        }
+        .photo-fallback {
+            background: linear-gradient(145deg, #16334A 0%, #0E6B77 100%);
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen selection:bg-tealbrand selection:text-white">
+
+    <!-- ===================================================================== -->
+    <!-- SHARED STICKY HEADER                                                  -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-hairline">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Minimal SVG Wave/Horizon Mark + TEERAM Wordmark -->
+                <a href="#home" class="flex items-center gap-3 rounded-lg py-1 group" aria-label="TEERAM Home">
+                    <svg class="w-8 h-8 shrink-0" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <rect width="32" height="32" rx="8" fill="#0F2233"/>
+                        <line x1="7" y1="13" x2="25" y2="13" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round"/>
+                        <path d="M7 18.5C9.5 16.5 12 16.5 14.5 18.5C17 20.5 19.5 20.5 22 18.5C23.2 17.5 24.2 17.2 25 17.4" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M9 23C11 21.6 13 21.6 15 23C17 24.4 19 24.4 21 23C22 22.3 22.8 22.1 23.5 22.2" stroke="#0E6B77" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <div>
+                        <span class="font-display font-extrabold text-xl tracking-tight text-atlantic block leading-none">TEERAM</span>
+                        <span class="text-[11px] font-medium text-slate-500 block mt-0.5">Coastal Safety &amp; Field Operations</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation (5 Links) -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600" aria-label="Primary Navigation">
+                    <a href="#home" data-route="home" class="nav-item py-1 hover:text-atlantic transition-colors">Home</a>
+                    <a href="#services" data-route="services" class="nav-item py-1 hover:text-atlantic transition-colors">Services</a>
+                    <a href="#safety" data-route="safety" class="nav-item py-1 hover:text-atlantic transition-colors">Beach Safety</a>
+                    <a href="#partner" data-route="partner" class="nav-item py-1 hover:text-atlantic transition-colors">Partner With Us</a>
+                    <a href="#contact" data-route="contact" class="nav-item py-1 hover:text-atlantic transition-colors">Contact</a>
+                </nav>
+
+                <!-- Mobile Hamburger Button -->
+                <button
+                    id="menu-toggle"
+                    type="button"
+                    class="md:hidden inline-flex items-center justify-center p-2.5 rounded-lg text-atlantic hover:bg-slate-100 transition-colors"
+                    aria-controls="mobile-drawer"
+                    aria-expanded="false"
+                    aria-label="Open navigation menu"
+                >
+                    <svg id="icon-menu" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    <svg id="icon-close" class="w-6 h-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <nav id="mobile-drawer" class="hidden md:hidden bg-white border-t border-hairline px-4 pt-2 pb-5 shadow-lg" aria-label="Mobile Navigation">
+            <div class="flex flex-col space-y-1">
+                <a href="#home" data-route="home" class="mobile-nav-item px-3 py-3 rounded-lg text-sm font-medium text-slate-700 hover:bg-coastal">Home</a>
+                <a href="#services" data-route="services" class="mobile-nav-item px-3 py-3 rounded-lg text-sm font-medium text-slate-700 hover:bg-coastal">Services</a>
+                <a href="#safety" data-route="safety" class="mobile-nav-item px-3 py-3 rounded-lg text-sm font-medium text-slate-700 hover:bg-coastal">Beach Safety</a>
+                <a href="#partner" data-route="partner" class="mobile-nav-item px-3 py-3 rounded-lg text-sm font-medium text-slate-700 hover:bg-coastal">Partner With Us</a>
+                <a href="#contact" data-route="contact" class="mobile-nav-item px-3 py-3 rounded-lg text-sm font-medium text-slate-700 hover:bg-coastal">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN ROUTED CONTENT                                                   -->
+    <!-- ===================================================================== -->
+    <main class="flex-1">
+
+        <!-- ================================================================= -->
+        <!-- PAGE 1: HOME (#home)                                              -->
+        <!-- ================================================================= -->
+        <div id="page-home" class="page-section">
+            <!-- Full-Bleed Coastal Hero -->
+            <section class="relative hero-fallback text-white overflow-hidden">
+                <div class="absolute inset-0 z-0">
+                    <img
+                        src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80"
+                        alt="Calm ocean waves rolling onto a sandy shoreline"
+                        class="w-full h-full object-cover opacity-45"
+                        onerror="this.style.display='none'"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-r from-atlantic/92 via-atlantic/80 to-atlantic/60"></div>
+                </div>
+
+                <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32">
+                    <div class="max-w-3xl">
+                        <p class="text-xs sm:text-sm font-semibold uppercase tracking-widest text-teal-200 mb-4">
+                            Visakhapatnam, Andhra Pradesh
+                        </p>
+                        <h1 class="font-display text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.1] text-white mb-6">
+                            Professional Beach Lifesaving &amp; Coastal Field Operations.
+                        </h1>
+                        <p class="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl mb-9">
+                            Trained lifeguard patrols, coastal field support, and beach safety assessments along the Visakhapatnam shoreline and India’s coast.
+                        </p>
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+                            <a href="#services" class="inline-flex items-center justify-center px-6 py-3.5 rounded-lg bg-tealbrand hover:bg-tealdark text-white font-semibold text-sm sm:text-base transition-colors shadow-sm">
+                                Explore Services
+                            </a>
+                            <a href="#safety" class="inline-flex items-center justify-center px-6 py-3.5 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/30 font-semibold text-sm sm:text-base transition-colors">
+                                Beach Safety Guide
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Core Capabilities (3 Editorial Cards) -->
+            <section class="py-16 sm:py-24 bg-white border-b border-hairline">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="max-w-2xl mb-12">
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-atlantic">
+                            Core Capabilities
+                        </h2>
+                        <p class="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
+                            Dependable on-ground teams delivering daily beach safety, structured coastal fieldwork, and practical hazard planning.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                        <!-- Card 1 -->
+                        <article class="p-7 rounded-xl bg-coastal border border-hairline flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-display text-xl font-bold text-atlantic mb-3">Beach Lifeguarding</h3>
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    Trained lifeguard patrols, watchtower operations, rescue equipment, first-aid response, and structured incident logging.
+                                </p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-hairline">
+                                <a href="#services" class="text-sm font-semibold text-tealbrand hover:text-atlantic transition-colors">
+                                    View lifesaving operations &rarr;
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- Card 2 -->
+                        <article class="p-7 rounded-xl bg-coastal border border-hairline flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-display text-xl font-bold text-atlantic mb-3">Coastal Field Services</h3>
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    Shore-based field logistics, water-quality sampling, beach surveys, and oceanographic instrument deployment support.
+                                </p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-hairline">
+                                <a href="#services" class="text-sm font-semibold text-tealbrand hover:text-atlantic transition-colors">
+                                    View field support &rarr;
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- Card 3 -->
+                        <article class="p-7 rounded-xl bg-coastal border border-hairline flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-display text-xl font-bold text-atlantic mb-3">Beach Safety Audits</h3>
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    Site-specific hazard assessments, rip-current zone mapping, flag signage planning, and safety training.
+                                </p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-hairline">
+                                <a href="#services" class="text-sm font-semibold text-tealbrand hover:text-atlantic transition-colors">
+                                    View safety assessments &rarr;
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Rooted in Visakhapatnam (Editorial Split) -->
+            <section class="py-16 sm:py-24 bg-coastal border-b border-hairline">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                        <div class="lg:col-span-6 space-y-5">
+                            <p class="text-xs font-semibold uppercase tracking-widest text-tealbrand">
+                                Our Foundation
+                            </p>
+                            <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-atlantic">
+                                Rooted in Visakhapatnam
+                            </h2>
+                            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                                Working along RK Beach, Rushikonda, and Bheemili requires more than seasonal presence—it demands a deep understanding of the Bay of Bengal’s shifting surf, nearshore currents, and coastal seasons.
+                            </p>
+                            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                                TEERAM is committed to building long-term, dignified professional careers for local coastal youth and fishing communities, equipping them with formal rescue training, reliable gear, and structured welfare while grounding daily beach operations in sound coastal science.
+                            </p>
+                        </div>
+                        <div class="lg:col-span-6">
+                            <div class="aspect-[4/3] rounded-xl overflow-hidden photo-fallback border border-hairline shadow-sm">
+                                <img
+                                    src="https://images.unsplash.com/photo-1505118380757-91f5f5632de0?auto=format&fit=crop&w=1200&q=80"
+                                    alt="Coastal shoreline and breaking surf along the Bay of Bengal"
+                                    class="w-full h-full object-cover"
+                                    onerror="this.style.display='none'"
+                                >
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Beach Safety Callout Banner -->
+            <section class="py-14 sm:py-16 bg-atlantic text-white">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div class="flex items-start sm:items-center gap-4">
+                        <!-- Mini Red & Yellow Flag Graphic -->
+                        <svg class="w-11 h-11 shrink-0" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <rect x="6" y="4" width="3" height="36" rx="1.5" fill="#CBD5E1"/>
+                            <rect x="9" y="6" width="29" height="10" fill="#D92D20"/>
+                            <rect x="9" y="16" width="29" height="10" fill="#EAB308"/>
+                        </svg>
+                        <div>
+                            <h2 class="font-display text-xl sm:text-2xl font-bold text-white">
+                                Know the flags before you swim.
+                            </h2>
+                            <p class="text-sm text-slate-300 mt-1">
+                                Review international beach warning flags and rip-current safety steps before entering the water.
+                            </p>
+                        </div>
+                    </div>
+                    <a href="#safety" class="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-white text-atlantic hover:bg-slate-100 font-semibold text-sm transition-colors shrink-0">
+                        Read Beach Safety Guide
+                    </a>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- PAGE 2: SERVICES (#services)                                      -->
+        <!-- ================================================================= -->
+        <div id="page-services" class="page-section hidden">
+            <!-- Page Header -->
+            <section class="bg-coastal border-b border-hairline py-14 sm:py-20">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <p class="text-xs font-semibold uppercase tracking-widest text-tealbrand mb-3">What We Do</p>
+                    <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-atlantic mb-4">
+                        Our Services
+                    </h1>
+                    <p class="text-base text-slate-600 max-w-2xl leading-relaxed">
+                        Practical, well-managed coastal operations for municipalities, tourism bodies, research institutions, and coastal infrastructure teams.
+                    </p>
+                </div>
+            </section>
+
+            <!-- 3 Detailed Service Sections -->
+            <section class="py-16 sm:py-20 bg-white border-b border-hairline">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+
+                    <!-- Service 1 -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start pb-16 border-b border-hairline">
+                        <div class="lg:col-span-5">
+                            <h2 class="font-display text-2xl font-bold text-atlantic mb-3">
+                                Beach Lifesaving &amp; Patrol Operations
+                            </h2>
+                            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                                Full-time, uniformed lifeguard coverage designed to keep high-footfall public beaches safe through active prevention and rapid water rescue.
+                            </p>
+                        </div>
+                        <div class="lg:col-span-7">
+                            <ul class="space-y-3 text-sm sm:text-base text-slate-700">
+                                <li class="flex items-start gap-3">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-tealbrand mt-2.5 shrink-0"></span>
+                                    <span>Structured daily shift coverage across designated swimming corridors and watchtowers.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-tealbrand mt-2.5 shrink-0"></span>
+                                    <span>Standardized rescue equipment including rescue tubes, paddleboards, spine boards, and first-aid kits.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-tealbrand mt-2.5 shrink-0"></span>
+                                    <span>Direct emergency coordination with coastal police and 108 ambulance services.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-tealbrand mt-2.5 shrink-0"></span>
+                                    <span>Standardized digital rescue and incident logs for transparent reporting.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-tealbrand mt-2.5 shrink-0"></span>
+                                    <span>Certified lifeguard training, ongoing physical drills, and formal employee welfare.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Service 2 -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start pb-16 border-b border-hairline">
+                        <div class="lg:col-span-5">
+                            <h2 class="font-display text-2xl font-bold text-atlantic mb-3">
+                                Coastal Field &amp; Oceanographic Support
+                            </h2>
+                            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                                Reliable shore-based technical manpower and local field logistics for scientific institutions, universities, and marine projects.
+                            </p>
+                        </div>
+                        <div class="lg:col-span-7">
+                            <ul class="space-y-3 text-sm sm:text-base text-slate-700">
+                                <li class="flex items-start gap-3">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-tealbrand mt-2.5 shrink-0"></span>
+                                    <span>Trained local technical field teams available for scheduled and seasonal coastal campaigns.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-tealbrand mt-2.5 shrink-0"></span>
+                                    <span>Routine coastal water-quality sampling, preservation, and laboratory handoff.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-tealbrand mt-2.5 shrink-0"></span>
+                                    <span>Beach profiling, shoreline change tracking, and nearshore coastal surveys.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-tealbrand mt-2.5 shrink-0"></span>
+                                    <span>Nearshore oceanographic instrument installation, routine checks, and maintenance support.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Service 3 -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+                        <div class="lg:col-span-5">
+                            <h2 class="font-display text-2xl font-bold text-atlantic mb-3">
+                                Beach Safety Assessments &amp; Training
+                            </h2>
+                            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                                Site-specific hazard reviews and practical water-safety education tailored to local surf conditions and visitor patterns.
+                            </p>
+                        </div>
+                        <div class="lg:col-span-7">
+                            <ul class="space-y-3 text-sm sm:text-base text-slate-700">
+                                <li class="flex items-start gap-3">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-tealbrand mt-2.5 shrink-0"></span>
+                                    <span>Rip-current and surf-zone hazard mapping across seasonal wave climates.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-tealbrand mt-2.5 shrink-0"></span>
+                                    <span>Standardized beach flag zoning, watchtower placement, and public safety signage plans.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-tealbrand mt-2.5 shrink-0"></span>
+                                    <span>Structured lifeguard refresher drills, CPR/first-aid training, and rescue readiness reviews.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-tealbrand mt-2.5 shrink-0"></span>
+                                    <span>Community, school, and college beach-safety awareness workshops.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- How We Work (3-Step Strip) -->
+            <section class="py-16 bg-coastal">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 class="font-display text-2xl font-bold text-atlantic mb-8">How We Work</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="p-6 rounded-xl bg-white border border-hairline">
+                            <div class="text-xs font-semibold tracking-wider text-tealbrand mb-2">01</div>
+                            <h3 class="font-display font-bold text-lg text-atlantic mb-2">Site Assessment</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                We inspect shoreline geometry, surf hazards, visitor density, and emergency access points to define a practical operational plan.
+                            </p>
+                        </div>
+                        <div class="p-6 rounded-xl bg-white border border-hairline">
+                            <div class="text-xs font-semibold tracking-wider text-tealbrand mb-2">02</div>
+                            <h3 class="font-display font-bold text-lg text-atlantic mb-2">Team &amp; Equipment Setup</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Local personnel are trained, equipped with rescue or field gear, and aligned with clear operating procedures and local emergency contacts.
+                            </p>
+                        </div>
+                        <div class="p-6 rounded-xl bg-white border border-hairline">
+                            <div class="text-xs font-semibold tracking-wider text-tealbrand mb-2">03</div>
+                            <h3 class="font-display font-bold text-lg text-atlantic mb-2">Daily Operations &amp; Reporting</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Teams maintain consistent daily coverage with structured incident logs, field records, and periodic safety reviews.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- PAGE 3: BEACH SAFETY (#safety)                                    -->
+        <!-- ================================================================= -->
+        <div id="page-safety" class="page-section hidden">
+            <!-- Page Header -->
+            <section class="bg-coastal border-b border-hairline py-14 sm:py-20">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <p class="text-xs font-semibold uppercase tracking-widest text-tealbrand mb-3">Public Safety Guide</p>
+                    <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-atlantic mb-4">
+                        Beach Safety
+                    </h1>
+                    <p class="text-base text-slate-600 max-w-2xl leading-relaxed">
+                        Ocean conditions can change within minutes. Knowing how to read beach warning flags and respond to rip currents helps keep you and your family safe.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Section A: Beach Safety Flags (6 Inline SVG Cards) -->
+            <section class="py-16 bg-white border-b border-hairline">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="max-w-2xl mb-10">
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-atlantic">Beach Safety Flags</h2>
+                        <p class="text-sm sm:text-base text-slate-600 mt-2">
+                            Always check the flags posted on the beach before entering the water.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- 1. Red over Yellow -->
+                        <article class="p-6 rounded-xl bg-coastal border border-hairline">
+                            <svg class="w-16 h-12 mb-4" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Red over yellow beach flag">
+                                <rect x="4" y="2" width="3" height="44" rx="1.5" fill="#475569"/>
+                                <rect x="7" y="4" width="52" height="16" fill="#D92D20"/>
+                                <rect x="7" y="20" width="52" height="16" fill="#EAB308"/>
+                            </svg>
+                            <h3 class="font-display font-bold text-base text-atlantic mb-1.5">Patrolled Swimming Area</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Swim between the red and yellow flags where lifeguards are on duty.
+                            </p>
+                        </article>
+
+                        <!-- 2. Yellow -->
+                        <article class="p-6 rounded-xl bg-coastal border border-hairline">
+                            <svg class="w-16 h-12 mb-4" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Yellow beach flag">
+                                <rect x="4" y="2" width="3" height="44" rx="1.5" fill="#475569"/>
+                                <rect x="7" y="4" width="52" height="32" fill="#EAB308"/>
+                            </svg>
+                            <h3 class="font-display font-bold text-base text-atlantic mb-1.5">Moderate Hazard</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Moderate surf or currents. Weak swimmers should stay out of the water.
+                            </p>
+                        </article>
+
+                        <!-- 3. Red -->
+                        <article class="p-6 rounded-xl bg-coastal border border-hairline">
+                            <svg class="w-16 h-12 mb-4" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Red beach flag">
+                                <rect x="4" y="2" width="3" height="44" rx="1.5" fill="#475569"/>
+                                <rect x="7" y="4" width="52" height="32" fill="#D92D20"/>
+                            </svg>
+                            <h3 class="font-display font-bold text-base text-atlantic mb-1.5">High Hazard</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Strong surf or dangerous currents. Do not enter the water.
+                            </p>
+                        </article>
+
+                        <!-- 4. Double Red -->
+                        <article class="p-6 rounded-xl bg-coastal border border-hairline">
+                            <svg class="w-16 h-12 mb-4" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Double red beach flags">
+                                <rect x="4" y="2" width="3" height="44" rx="1.5" fill="#475569"/>
+                                <rect x="7" y="4" width="52" height="14" fill="#D92D20"/>
+                                <rect x="7" y="22" width="52" height="14" fill="#D92D20"/>
+                            </svg>
+                            <h3 class="font-display font-bold text-base text-atlantic mb-1.5">Water Closed</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Conditions are too dangerous; the water is closed to public use.
+                            </p>
+                        </article>
+
+                        <!-- 5. Black & White Quartered -->
+                        <article class="p-6 rounded-xl bg-coastal border border-hairline">
+                            <svg class="w-16 h-12 mb-4" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Black and white quartered beach flag">
+                                <rect x="4" y="2" width="3" height="44" rx="1.5" fill="#475569"/>
+                                <rect x="7" y="4" width="26" height="16" fill="#0F172A"/>
+                                <rect x="33" y="4" width="26" height="16" fill="#FFFFFF"/>
+                                <rect x="7" y="20" width="26" height="16" fill="#FFFFFF"/>
+                                <rect x="33" y="20" width="26" height="16" fill="#0F172A"/>
+                                <rect x="7" y="4" width="52" height="32" stroke="#CBD5E1" stroke-width="1"/>
+                            </svg>
+                            <h3 class="font-display font-bold text-base text-atlantic mb-1.5">Watercraft Zone</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Designated for surfboards and non-powered watercraft. No swimming.
+                            </p>
+                        </article>
+
+                        <!-- 6. Purple -->
+                        <article class="p-6 rounded-xl bg-coastal border border-hairline">
+                            <svg class="w-16 h-12 mb-4" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Purple beach flag">
+                                <rect x="4" y="2" width="3" height="44" rx="1.5" fill="#475569"/>
+                                <rect x="7" y="4" width="52" height="32" fill="#7E22CE"/>
+                            </svg>
+                            <h3 class="font-display font-bold text-base text-atlantic mb-1.5">Marine Pests</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Jellyfish, stingrays, or other stinging marine life have been spotted.
+                            </p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section B: Rip Currents -->
+            <section class="py-16 bg-coastal border-b border-hairline">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+                    <div class="max-w-3xl">
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-atlantic mb-3">
+                            Rip Currents: How to Spot &amp; Escape
+                        </h2>
+                        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                            Rip currents are narrow channels of water flowing quickly away from the shore. They pull swimmers <strong class="text-atlantic font-semibold">outward toward deeper water, not underwater</strong>. Most drownings occur when swimmers panic and exhaust themselves trying to swim straight back against the current.
+                        </p>
+                    </div>
+
+                    <!-- 4 Visual Clues -->
+                    <div>
+                        <h3 class="font-display text-lg font-bold text-atlantic mb-4">Four Visual Clues to Watch For</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                            <div class="p-5 rounded-xl bg-white border border-hairline">
+                                <h4 class="font-display font-semibold text-sm text-atlantic mb-1.5">Calm, Darker Gap</h4>
+                                <p class="text-sm text-slate-600">A narrow gap of darker, seemingly calmer water between lines of breaking waves.</p>
+                            </div>
+                            <div class="p-5 rounded-xl bg-white border border-hairline">
+                                <h4 class="font-display font-semibold text-sm text-atlantic mb-1.5">Churning Channel</h4>
+                                <p class="text-sm text-slate-600">A channel of churning, choppy water moving steadily away from the beach.</p>
+                            </div>
+                            <div class="p-5 rounded-xl bg-white border border-hairline">
+                                <h4 class="font-display font-semibold text-sm text-atlantic mb-1.5">Water Color Difference</h4>
+                                <p class="text-sm text-slate-600">A distinct change in water color caused by stirred-up sand carried seaward.</p>
+                            </div>
+                            <div class="p-5 rounded-xl bg-white border border-hairline">
+                                <h4 class="font-display font-semibold text-sm text-atlantic mb-1.5">Moving Foam or Debris</h4>
+                                <p class="text-sm text-slate-600">A steady line of seafoam, seaweed, or debris drifting outward past the surf.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5-Step Survival Guide -->
+                    <div>
+                        <h3 class="font-display text-lg font-bold text-atlantic mb-4">If You Are Caught in a Rip Current</h3>
+                        <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                            <li class="p-5 rounded-xl bg-white border border-hairline">
+                                <span class="text-xs font-bold text-tealbrand block mb-1.5">STEP 1</span>
+                                <span class="font-display font-semibold text-sm text-atlantic block mb-1">Stay calm</span>
+                                <span class="text-xs text-slate-600 leading-relaxed">Keep your head above water and avoid panicking.</span>
+                            </li>
+                            <li class="p-5 rounded-xl bg-white border border-hairline">
+                                <span class="text-xs font-bold text-tealbrand block mb-1.5">STEP 2</span>
+                                <span class="font-display font-semibold text-sm text-atlantic block mb-1">Do not fight it</span>
+                                <span class="text-xs text-slate-600 leading-relaxed">Never swim directly back toward shore against the current.</span>
+                            </li>
+                            <li class="p-5 rounded-xl bg-white border border-hairline">
+                                <span class="text-xs font-bold text-tealbrand block mb-1.5">STEP 3</span>
+                                <span class="font-display font-semibold text-sm text-atlantic block mb-1">Float or tread water</span>
+                                <span class="text-xs text-slate-600 leading-relaxed">Conserve your energy and let the current weaken.</span>
+                            </li>
+                            <li class="p-5 rounded-xl bg-white border border-hairline">
+                                <span class="text-xs font-bold text-tealbrand block mb-1.5">STEP 4</span>
+                                <span class="font-display font-semibold text-sm text-atlantic block mb-1">Swim parallel</span>
+                                <span class="text-xs text-slate-600 leading-relaxed">Swim parallel to the shoreline to exit the narrow channel.</span>
+                            </li>
+                            <li class="p-5 rounded-xl bg-white border border-hairline">
+                                <span class="text-xs font-bold text-tealbrand block mb-1.5">STEP 5</span>
+                                <span class="font-display font-semibold text-sm text-atlantic block mb-1">Signal for help</span>
+                                <span class="text-xs text-slate-600 leading-relaxed">If you cannot return, face shore, wave one arm, and shout.</span>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <!-- Helping Someone in Trouble Callout -->
+                    <div class="p-6 rounded-xl bg-white border-l-4 border-safetyred shadow-sm">
+                        <h3 class="font-display font-bold text-base text-atlantic mb-1.5">Helping Someone in Trouble</h3>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            Never enter the water to rescue someone without a flotation device—untrained rescuers frequently become second victims. Immediately alert the nearest lifeguard or dial <strong class="text-atlantic">112</strong>, and throw the person something that floats (a life ring, rescue tube, or sturdy plastic container) while keeping them in sight.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section C: Essential Beach Do's & Don'ts -->
+            <section class="py-16 bg-white">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-atlantic mb-8">Essential Beach Do’s &amp; Don’ts</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="p-7 rounded-xl bg-coastal border border-hairline">
+                            <h3 class="font-display font-bold text-lg text-tealbrand mb-4">Do</h3>
+                            <ul class="space-y-3 text-sm text-slate-700">
+                                <li class="flex items-start gap-2.5"><span class="font-bold text-tealbrand">&#10003;</span><span>Swim only in patrolled areas between the red and yellow flags.</span></li>
+                                <li class="flex items-start gap-2.5"><span class="font-bold text-tealbrand">&#10003;</span><span>Keep children within arm’s reach near the waterline at all times.</span></li>
+                                <li class="flex items-start gap-2.5"><span class="font-bold text-tealbrand">&#10003;</span><span>Follow lifeguard whistles, announcements, and posted warning signs.</span></li>
+                                <li class="flex items-start gap-2.5"><span class="font-bold text-tealbrand">&#10003;</span><span>Check tide timings and weather advisories before visiting the coast.</span></li>
+                            </ul>
+                        </div>
+                        <div class="p-7 rounded-xl bg-coastal border border-hairline">
+                            <h3 class="font-display font-bold text-lg text-safetyred mb-4">Don’t</h3>
+                            <ul class="space-y-3 text-sm text-slate-700">
+                                <li class="flex items-start gap-2.5"><span class="font-bold text-safetyred">&times;</span><span>Never swim alone, after sunset, or under the influence of alcohol.</span></li>
+                                <li class="flex items-start gap-2.5"><span class="font-bold text-safetyred">&times;</span><span>Do not turn your back to incoming waves along steep beach drop-offs.</span></li>
+                                <li class="flex items-start gap-2.5"><span class="font-bold text-safetyred">&times;</span><span>Do not enter the water when a Red or Double Red flag is flying.</span></li>
+                                <li class="flex items-start gap-2.5"><span class="font-bold text-safetyred">&times;</span><span>Avoid swimming near rocky groynes, jetties, or river mouths where currents intensify.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- PAGE 4: PARTNER WITH US (#partner)                                -->
+        <!-- ================================================================= -->
+        <div id="page-partner" class="page-section hidden">
+            <!-- Page Header -->
+            <section class="bg-coastal border-b border-hairline py-14 sm:py-20">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <p class="text-xs font-semibold uppercase tracking-widest text-tealbrand mb-3">Collaboration</p>
+                    <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-atlantic mb-4">
+                        Partner With Us
+                    </h1>
+                    <p class="text-base text-slate-600 max-w-2xl leading-relaxed">
+                        Safer coastlines are built through steady collaboration between public authorities, scientific institutions, and local communities.
+                    </p>
+                </div>
+            </section>
+
+            <!-- 3 Partner Cards -->
+            <section class="py-16 sm:py-20 bg-white border-b border-hairline">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                        <article class="p-7 rounded-xl bg-coastal border border-hairline">
+                            <h2 class="font-display text-xl font-bold text-atlantic mb-3">Municipal &amp; Coastal Authorities</h2>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                We work with municipal bodies and coastal agencies on daily beach safety operations, seasonal patrols, site hazard assessments, and clear public signage.
+                            </p>
+                        </article>
+
+                        <article class="p-7 rounded-xl bg-coastal border border-hairline">
+                            <h2 class="font-display text-xl font-bold text-atlantic mb-3">Research Institutes &amp; Universities</h2>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                We provide dependable shore-based field teams for routine coastal water sampling, shoreline surveys, and nearshore instrument support.
+                            </p>
+                        </article>
+
+                        <article class="p-7 rounded-xl bg-coastal border border-hairline">
+                            <h2 class="font-display text-xl font-bold text-atlantic mb-3">Corporate &amp; Community Partners</h2>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                We welcome organizations and civic groups interested in supporting lifeguard training, rescue equipment, and public beach-safety education.
+                            </p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Direct Closing CTA -->
+            <section class="py-16 bg-coastal">
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-atlantic mb-3">
+                        Start a Conversation
+                    </h2>
+                    <p class="text-sm sm:text-base text-slate-600 max-w-xl mx-auto mb-7 leading-relaxed">
+                        If your organization is planning a beach safety initiative, coastal field campaign, or community awareness program, our team in Visakhapatnam would be glad to connect.
+                    </p>
+                    <a href="#contact" class="inline-flex items-center justify-center px-7 py-3.5 rounded-lg bg-atlantic hover:bg-tealbrand text-white font-semibold text-sm sm:text-base transition-colors">
+                        Contact TEERAM
+                    </a>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- PAGE 5: ABOUT & CONTACT (#contact)                                -->
+        <!-- ================================================================= -->
+        <div id="page-contact" class="page-section hidden">
+            <!-- Page Header -->
+            <section class="bg-coastal border-b border-hairline py-14 sm:py-20">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <p class="text-xs font-semibold uppercase tracking-widest text-tealbrand mb-3">Visakhapatnam, India</p>
+                    <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-atlantic mb-4">
+                        About &amp; Contact
+                    </h1>
+                    <p class="text-base text-slate-600 max-w-2xl leading-relaxed">
+                        Reach out to our Visakhapatnam operations desk for beach safety inquiries, field support, or partnership discussions.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Two-Column About + Contact Form -->
+            <section class="py-16 sm:py-20 bg-white">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12">
+
+                    <!-- Left Column: About TEERAM & Direct Contact -->
+                    <div class="lg:col-span-5 space-y-8">
+                        <div>
+                            <h2 class="font-display text-xl font-bold text-atlantic mb-3">About TEERAM</h2>
+                            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                                TEERAM is a coastal safety and field operations organization based in Visakhapatnam, Andhra Pradesh. Our work combines trained local lifeguard teams, practical coastal science, and community dignity to make public beaches safer and support reliable nearshore fieldwork.
+                            </p>
+                        </div>
+
+                        <div class="p-6 rounded-xl bg-coastal border border-hairline space-y-4 text-sm">
+                            <div>
+                                <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Location</div>
+                                <div class="font-medium text-atlantic mt-0.5">Visakhapatnam, Andhra Pradesh, India</div>
+                            </div>
+                            <div>
+                                <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Email</div>
+                                <a href="mailto:contact@teeram.in" class="font-medium text-tealbrand hover:underline mt-0.5 inline-block">contact@teeram.in</a>
+                            </div>
+                            <div>
+                                <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Office Hours</div>
+                                <div class="font-medium text-atlantic mt-0.5">Monday – Saturday, 08:00 – 18:00 IST</div>
+                            </div>
+                            <div class="pt-3 border-t border-hairline">
+                                <div class="text-xs font-semibold uppercase tracking-wider text-safetyred">Emergency Note</div>
+                                <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                                    For active beach emergencies, alert the nearest lifeguard immediately or dial <strong class="text-atlantic">112</strong>.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Clean 5-Field Validated Form -->
+                    <div class="lg:col-span-7">
+                        <div class="p-6 sm:p-8 rounded-xl bg-coastal border border-hairline">
+                            <h2 class="font-display text-xl font-bold text-atlantic mb-1.5">Send an Inquiry</h2>
+                            <p class="text-sm text-slate-600 mb-6">Fields marked with <span class="text-safetyred">*</span> are required.</p>
+
+                            <!-- Accessible Confirmation Message -->
+                            <div id="form-success" class="hidden mb-6 p-4 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900" role="status" aria-live="polite">
+                                <p class="font-display font-bold text-sm" id="form-success-heading">Message received</p>
+                                <p class="text-sm text-emerald-800 mt-1" id="form-success-body"></p>
+                            </div>
+
+                            <form id="contact-form" novalidate class="space-y-5">
+                                <!-- 1. Full Name -->
+                                <div>
+                                    <label for="field-name" class="block text-sm font-medium text-atlantic mb-1.5">
+                                        Full Name <span class="text-safetyred" aria-hidden="true">*</span>
+                                    </label>
+                                    <input
+                                        type="text"
+                                        id="field-name"
+                                        name="name"
+                                        required
+                                        autocomplete="name"
+                                        aria-describedby="error-name"
+                                        class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-atlantic focus:border-tealbrand"
+                                        placeholder="Your full name"
+                                    >
+                                    <p id="error-name" class="hidden mt-1.5 text-xs font-medium text-safetyred" aria-live="polite"></p>
+                                </div>
+
+                                <!-- 2. Organization / Institution -->
+                                <div>
+                                    <label for="field-org" class="block text-sm font-medium text-atlantic mb-1.5">
+                                        Organization / Institution <span class="text-xs font-normal text-slate-500">(optional)</span>
+                                    </label>
+                                    <input
+                                        type="text"
+                                        id="field-org"
+                                        name="organization"
+                                        autocomplete="organization"
+                                        class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-atlantic focus:border-tealbrand"
+                                        placeholder="Municipality, institute, or company"
+                                    >
+                                </div>
+
+                                <!-- 3. Email Address & 4. Phone Number -->
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                    <div>
+                                        <label for="field-email" class="block text-sm font-medium text-atlantic mb-1.5">
+                                            Email Address <span class="text-safetyred" aria-hidden="true">*</span>
+                                        </label>
+                                        <input
+                                            type="email"
+                                            id="field-email"
+                                            name="email"
+                                            required
+                                            autocomplete="email"
+                                            aria-describedby="error-email"
+                                            class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-atlantic focus:border-tealbrand"
+                                            placeholder="name@example.com"
+                                        >
+                                        <p id="error-email" class="hidden mt-1.5 text-xs font-medium text-safetyred" aria-live="polite"></p>
+                                    </div>
+
+                                    <div>
+                                        <label for="field-phone" class="block text-sm font-medium text-atlantic mb-1.5">
+                                            Phone Number <span class="text-xs font-normal text-slate-500">(optional)</span>
+                                        </label>
+                                        <input
+                                            type="tel"
+                                            id="field-phone"
+                                            name="phone"
+                                            autocomplete="tel"
+                                            class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-atlantic focus:border-tealbrand"
+                                            placeholder="+91 98XXX XXXXX"
+                                        >
+                                    </div>
+                                </div>
+
+                                <!-- 5. Message -->
+                                <div>
+                                    <label for="field-message" class="block text-sm font-medium text-atlantic mb-1.5">
+                                        Message <span class="text-safetyred" aria-hidden="true">*</span>
+                                    </label>
+                                    <textarea
+                                        id="field-message"
+                                        name="message"
+                                        rows="4"
+                                        required
+                                        minlength="10"
+                                        aria-describedby="error-message"
+                                        class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-atlantic focus:border-tealbrand"
+                                        placeholder="Tell us briefly about your inquiry or location..."
+                                    ></textarea>
+                                    <p id="error-message" class="hidden mt-1.5 text-xs font-medium text-safetyred" aria-live="polite"></p>
+                                </div>
+
+                                <button
+                                    type="submit"
+                                    class="w-full sm:w-auto px-7 py-3 rounded-lg bg-atlantic hover:bg-tealbrand text-white font-semibold text-sm transition-colors"
+                                >
+                                    Send Message
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- SHARED CLEAN FOOTER                                                   -->
+    <!-- ===================================================================== -->
+    <footer class="bg-atlantic text-slate-300 border-t border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-white/10">
+                <div class="md:col-span-5 space-y-2">
+                    <div class="font-display font-extrabold text-lg text-white tracking-tight">TEERAM</div>
+                    <p class="text-sm text-slate-400 leading-relaxed max-w-sm">
+                        Coastal Safety &amp; Field Operations<br>
+                        Visakhapatnam, Andhra Pradesh, India
+                    </p>
+                </div>
+
+                <div class="md:col-span-4 space-y-2 text-sm">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Pages</div>
+                    <div class="grid grid-cols-2 gap-y-2">
+                        <a href="#home" class="hover:text-white transition-colors">Home</a>
+                        <a href="#services" class="hover:text-white transition-colors">Services</a>
+                        <a href="#safety" class="hover:text-white transition-colors">Beach Safety</a>
+                        <a href="#partner" class="hover:text-white transition-colors">Partner With Us</a>
+                        <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+                    </div>
+                </div>
+
+                <div class="md:col-span-3 space-y-2 text-sm">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Emergency</div>
+                    <p class="text-slate-300">India Emergency: <strong class="text-white">112</strong></p>
+                    <p class="text-xs text-slate-400">Alert the nearest lifeguard for active water emergencies.</p>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+                <p>&copy; 2026 TEERAM Coastal Safety &amp; Field Operations. All rights reserved.</p>
+                <p>contact@teeram.in</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- CLIENT-SIDE HASH ROUTER, MOBILE DRAWER & ACCESSIBLE FORM VALIDATION   -->
+    <!-- ===================================================================== -->
+    <script>
+        (function () {
+            'use strict';
+
+            const VALID_ROUTES = ['home', 'services', 'safety', 'partner', 'contact'];
+            const menuToggle = document.getElementById('menu-toggle');
+            const mobileDrawer = document.getElementById('mobile-drawer');
+            const iconMenu = document.getElementById('icon-menu');
+            const iconClose = document.getElementById('icon-close');
+
+            // -----------------------------------------------------------------
+            // 1. Mobile Drawer Controls (Toggle, Escape Key, Outside Click)
+            // -----------------------------------------------------------------
+            function setDrawerOpen(isOpen) {
+                mobileDrawer.classList.toggle('hidden', !isOpen);
+                iconMenu.classList.toggle('hidden', isOpen);
+                iconClose.classList.toggle('hidden', !isOpen);
+                menuToggle.setAttribute('aria-expanded', String(isOpen));
+            }
+
+            menuToggle.addEventListener('click', function (e) {
+                e.stopPropagation();
+                const isCurrentlyOpen = !mobileDrawer.classList.contains('hidden');
+                setDrawerOpen(!isCurrentlyOpen);
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && !mobileDrawer.classList.contains('hidden')) {
+                    setDrawerOpen(false);
+                    menuToggle.focus();
+                }
+            });
+
+            document.addEventListener('click', function (e) {
+                if (!mobileDrawer.classList.contains('hidden') && !mobileDrawer.contains(e.target) && !menuToggle.contains(e.target)) {
+                    setDrawerOpen(false);
+                }
+            });
+
+            // -----------------------------------------------------------------
+            // 2. Hash-Based 5-Page Router
+            // -----------------------------------------------------------------
+            function renderRoute() {
+                let route = (window.location.hash || '#home').replace('#', '').toLowerCase();
+                if (!VALID_ROUTES.includes(route)) {
+                    route = 'home';
+                }
+
+                // Toggle visible page
+                document.querySelectorAll('.page-section').forEach(function (section) {
+                    section.classList.add('hidden');
+                });
+                const target = document.getElementById('page-' + route);
+                if (target) {
+                    target.classList.remove('hidden');
+                }
+
+                // Update desktop active nav state
+                document.querySelectorAll('.nav-item').forEach(function (link) {
+                    const isActive = link.dataset.route === route;
+                    link.classList.toggle('active', isActive);
+                    if (isActive) {
+                        link.setAttribute('aria-current', 'page');
+                    } else {
+                        link.removeAttribute('aria-current');
+                    }
+                });
+
+                // Update mobile active nav state
+                document.querySelectorAll('.mobile-nav-item').forEach(function (link) {
+                    const isActive = link.dataset.route === route;
+                    link.classList.toggle('bg-coastal', isActive);
+                    link.classList.toggle('text-tealbrand', isActive);
+                    link.classList.toggle('font-semibold', isActive);
+                });
+
+                setDrawerOpen(false);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            window.addEventListener('hashchange', renderRoute);
+
+            // -----------------------------------------------------------------
+            // 3. Accessible Contact Form Validation
+            // -----------------------------------------------------------------
+            const form = document.getElementById('contact-form');
+            const nameInput = document.getElementById('field-name');
+            const emailInput = document.getElementById('field-email');
+            const messageInput = document.getElementById('field-message');
+
+            const nameError = document.getElementById('error-name');
+            const emailError = document.getElementById('error-email');
+            const messageError = document.getElementById('error-message');
+
+            const successBox = document.getElementById('form-success');
+            const successBody = document.getElementById('form-success-body');
+
+            function showFieldError(inputEl, errorEl, msg) {
+                errorEl.textContent = msg;
+                errorEl.classList.remove('hidden');
+                inputEl.setAttribute('aria-invalid', 'true');
+                inputEl.classList.add('border-safetyred');
+                inputEl.classList.remove('border-slate-300');
+            }
+
+            function clearFieldError(inputEl, errorEl) {
+                errorEl.textContent = '';
+                errorEl.classList.add('hidden');
+                inputEl.removeAttribute('aria-invalid');
+                inputEl.classList.remove('border-safetyred');
+                inputEl.classList.add('border-slate-300');
+            }
+
+            function isValidEmail(email) {
+                return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            }
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                successBox.classList.add('hidden');
+
+                let firstInvalid = null;
+
+                // Validate Full Name
+                const nameVal = nameInput.value.trim();
+                if (!nameVal) {
+                    showFieldError(nameInput, nameError, 'Please enter your full name.');
+                    firstInvalid = firstInvalid || nameInput;
+                } else {
+                    clearFieldError(nameInput, nameError);
+                }
+
+                // Validate Email
+                const emailVal = emailInput.value.trim();
+                if (!emailVal) {
+                    showFieldError(emailInput, emailError, 'Please enter your email address.');
+                    firstInvalid = firstInvalid || emailInput;
+                } else if (!isValidEmail(emailVal)) {
+                    showFieldError(emailInput, emailError, 'Please enter a valid email address (for example, name@example.com).');
+                    firstInvalid = firstInvalid || emailInput;
+                } else {
+                    clearFieldError(emailInput, emailError);
+                }
+
+                // Validate Message (min 10 chars)
+                const msgVal = messageInput.value.trim();
+                if (!msgVal) {
+                    showFieldError(messageInput, messageError, 'Please enter a message.');
+                    firstInvalid = firstInvalid || messageInput;
+                } else if (msgVal.length < 10) {
+                    showFieldError(messageInput, messageError, 'Please enter at least 10 characters so we can understand your inquiry.');
+                    firstInvalid = firstInvalid || messageInput;
+                } else {
+                    clearFieldError(messageInput, messageError);
+                }
+
+                if (firstInvalid) {
+                    firstInvalid.focus();
+                    return;
+                }
+
+                // Show clear confirmation
+                successBody.textContent = 'Thank you, ' + nameVal + '. Your message has been received by our Visakhapatnam desk. We will respond to ' + emailVal + ' shortly.';
+                successBox.classList.remove('hidden');
+                form.reset();
+            });
+
+            // Initialize on load
+            window.addEventListener('load', renderRoute);
+        })();
+    </script>
+</body>
+</html>
