@@ -775,7 +775,7 @@
                             </div>
                             <div>
                                 <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Email</div>
-                                <a href="mailto:contact@teeram.in" class="font-medium text-tealbrand hover:underline mt-0.5 inline-block">contact@teeram.in</a>
+                                <a href="mailto:info@teeram.co.in" class="font-medium text-tealbrand hover:underline mt-0.5 inline-block">info@teeram.co.in</a>
                             </div>
                             <div>
                                 <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Office Hours</div>
@@ -800,6 +800,12 @@
                             <div id="form-success" class="hidden mb-6 p-4 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900" role="status" aria-live="polite">
                                 <p class="font-display font-bold text-sm" id="form-success-heading">Message received</p>
                                 <p class="text-sm text-emerald-800 mt-1" id="form-success-body"></p>
+                            </div>
+
+                            <!-- Accessible Error Message -->
+                            <div id="form-error" class="hidden mb-6 p-4 rounded-lg bg-red-50 border border-red-200 text-red-900" role="alert" aria-live="polite">
+                                <p class="font-display font-bold text-sm">Unable to send message</p>
+                                <p class="text-sm text-red-800 mt-1">Please try again or email us directly at <a href="mailto:info@teeram.co.in" class="underline font-semibold">info@teeram.co.in</a>.</p>
                             </div>
 
                             <form id="contact-form" novalidate class="space-y-5">
@@ -889,8 +895,9 @@
                                 </div>
 
                                 <button
+                                    id="submit-btn"
                                     type="submit"
-                                    class="w-full sm:w-auto px-7 py-3 rounded-lg bg-atlantic hover:bg-tealbrand text-white font-semibold text-sm transition-colors"
+                                    class="w-full sm:w-auto px-7 py-3 rounded-lg bg-atlantic hover:bg-tealbrand disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold text-sm transition-colors"
                                 >
                                     Send Message
                                 </button>
@@ -938,18 +945,19 @@
 
             <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
                 <p>&copy; 2026 TEERAM Coastal Safety &amp; Field Operations. All rights reserved.</p>
-                <p>contact@teeram.in</p>
+                <p>info@teeram.co.in</p>
             </div>
         </div>
     </footer>
 
     <!-- ===================================================================== -->
-    <!-- CLIENT-SIDE HASH ROUTER, MOBILE DRAWER & ACCESSIBLE FORM VALIDATION   -->
+    <!-- CLIENT-SIDE HASH ROUTER, MOBILE DRAWER & LIVE GOOGLE SHEET FORM       -->
     <!-- ===================================================================== -->
     <script>
         (function () {
             'use strict';
 
+            const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz14GAZ_qWyZhOQ-Kb1qi64u2abJKDIvsA6hCqMuEp8Yz_-80YN0DkcxcgCBljV3w-_2g/exec';
             const VALID_ROUTES = ['home', 'services', 'safety', 'partner', 'contact'];
             const menuToggle = document.getElementById('menu-toggle');
             const mobileDrawer = document.getElementById('mobile-drawer');
@@ -1029,11 +1037,14 @@
             window.addEventListener('hashchange', renderRoute);
 
             // -----------------------------------------------------------------
-            // 3. Accessible Contact Form Validation
+            // 3. Accessible Contact Form Validation + Google Apps Script Submit
             // -----------------------------------------------------------------
             const form = document.getElementById('contact-form');
+            const submitBtn = document.getElementById('submit-btn');
             const nameInput = document.getElementById('field-name');
+            const orgInput = document.getElementById('field-org');
             const emailInput = document.getElementById('field-email');
+            const phoneInput = document.getElementById('field-phone');
             const messageInput = document.getElementById('field-message');
 
             const nameError = document.getElementById('error-name');
@@ -1042,6 +1053,7 @@
 
             const successBox = document.getElementById('form-success');
             const successBody = document.getElementById('form-success-body');
+            const errorBox = document.getElementById('form-error');
 
             function showFieldError(inputEl, errorEl, msg) {
                 errorEl.textContent = msg;
@@ -1063,9 +1075,10 @@
                 return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
             }
 
-            form.addEventListener('submit', function (e) {
+            form.addEventListener('submit', async function (e) {
                 e.preventDefault();
                 successBox.classList.add('hidden');
+                errorBox.classList.add('hidden');
 
                 let firstInvalid = null;
 
@@ -1107,10 +1120,35 @@
                     return;
                 }
 
-                // Show clear confirmation
-                successBody.textContent = 'Thank you, ' + nameVal + '. Your message has been received by our Visakhapatnam desk. We will respond to ' + emailVal + ' shortly.';
-                successBox.classList.remove('hidden');
-                form.reset();
+                const payload = {
+                    name: nameVal,
+                    email: emailVal,
+                    phone: phoneInput.value.trim(),
+                    organization: orgInput.value.trim(),
+                    topic: 'Website Inquiry',
+                    message: msgVal
+                };
+
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Sending...';
+
+                try {
+                    await fetch(SCRIPT_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    successBody.textContent = 'Thank you, ' + nameVal + '. Your message has been received by our Visakhapatnam desk. We will respond to ' + emailVal + ' shortly.';
+                    successBox.classList.remove('hidden');
+                    form.reset();
+                } catch (err) {
+                    errorBox.classList.remove('hidden');
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Send Message';
+                }
             });
 
             // Initialize on load
